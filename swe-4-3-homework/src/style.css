@@ -1,0 +1,182 @@
+/* root */
+:root {
+  /* Colors */
+  --bg-purple-dark: #2c1b47;
+  --bg-purple-light: #5b2d82;
+
+  --gameboy-body: #d6d6d6;
+  --screen-green: #9bbc0f;
+  --screen-green-dark: #8bac0f;
+  --screen-border: #306230;
+
+  --button-dark: #444;
+  --button-darker: #222;
+
+  --control-dark: #555;
+
+  /* Typography */
+  --font-main: "Courier New", monospace;
+
+  /* Shadows */
+  --shell-shadow:
+    0 15px 30px rgba(0, 0, 0, 0.4), inset -4px -4px 8px rgba(0, 0, 0, 0.2),
+    inset 4px 4px 8px rgba(255, 255, 255, 0.6);
+
+  --screen-inner-shadow: inset 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+/*Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    var(--bg-purple-dark),
+    var(--bg-purple-light)
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #111;
+}
+
+.page-title {
+  text-align: center;
+  color: #f5f5f5;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+/*Shell */
+.gameboy {
+  background: var(--gameboy-body);
+  width: 360px;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: var(--shell-shadow);
+}
+
+/* Screen Area */
+.gameboy-screen {
+  background: var(--screen-green);
+  padding: 20px;
+  border-radius: 8px;
+  border: 4px solid var(--screen-border);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: var(--screen-inner-shadow);
+}
+
+/* Message Box */
+.message-box {
+  background: var(--screen-green-dark);
+  border: 3px solid var(--screen-border);
+  padding: 10px;
+  min-height: 50px;
+  font-size: 14px;
+}
+
+/* Disoverec*/
+#discovered-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pokemon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.pokemon-sprite {
+  width: 110px;
+  image-rendering: pixelated;
+}
+
+/* Button Styling */
+button {
+  background: var(--button-dark);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition:
+    transform 0.1s ease,
+    background 0.2s ease;
+}
+
+button:hover {
+  background: var(--button-darker);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Gameboy Controls */
+.gameboy-controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* --- D-Pad --- */
+.d-pad {
+  position: relative;
+  width: 70px;
+  height: 70px;
+}
+
+.d-pad::before,
+.d-pad::after {
+  content: "";
+  position: absolute;
+  background: var(--control-dark);
+  border-radius: 6px;
+}
+
+.d-pad::before {
+  width: 20px;
+  height: 70px;
+  left: 25px;
+}
+
+.d-pad::after {
+  width: 70px;
+  height: 20px;
+  top: 25px;
+}
+
+/* --- Action Buttons (A/B/X/Y) --- */
+.action-buttons {
+  position: relative;
+  width: 90px;
+  height: 90px;
+}
+
+.action-buttons div {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: var(--button-dark);
+  border-radius: 50%;
+  color: white;
+  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Go Catch That Pokémon!</title>
+  </head>
+
+  <body>
+    <main id="app">
+      <h1 class="page-title">Got To Catch 'Em All!</h1>
+
+      <div class="gameboy">
+        <!-- SCREEN -->
+        <div class="gameboy-screen">
+          <!-- Discover Section -->
+          <section class="discovery-section">
+            <button id="discover-button" class="discover-button">
+              Find New Pokémon
+            </button>
+
+            <ul id="discovered-list"></ul>
+          </section>
+
+          <!-- Message Text Box -->
+          <section class="message-box">
+            <p id="error"></p>
+            <p id="success"></p>
+          </section>
+
+          <!-- Capture Form -->
+          <section class="capture-section">
+            <form id="pokemon-form">
+              <h2>Capture Pokémon</h2>
+
+              <div class="form-field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required />
+              </div>
+
+              <div class="form-field">
+                <label for="types">Types</label>
+                <input type="text" id="types" name="types" required />
+              </div>
+
+              <div class="form-field checkbox-field">
+                <label for="isFavorite">Favorite</label>
+                <input type="checkbox" id="isFavorite" name="isFavorite" />
+              </div>
+
+              <button type="submit" class="capture-button">Capture</button>
+            </form>
+          </section>
+        </div>
+
+        <!-- Controls -->
+        <div class="gameboy-controls">
+          <div class="d-pad"></div>
+
+            <div class="action-buttons">
+             <div style="top:0; left:31px;">Y</div>
+              <div style="bottom:0; left:31px;">A</div>
+             <div style="top:31px; left:0;">X</div>
+          <div style="top:31px; right:0;">B</div>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
