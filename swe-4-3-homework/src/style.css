@@ -62,7 +62,7 @@ body {
   box-shadow: var(--shell-shadow);
 }
 
-/* Screen Area*/
+/* Screen Area */
 .gameboy-screen {
   background: var(--screen-green);
   padding: 20px;
